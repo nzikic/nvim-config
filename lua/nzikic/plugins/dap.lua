@@ -129,10 +129,24 @@ local setup_dap_adapters_javascript = function(dap)
   }
 end
 
+local setup_dap_adapters_go = function()
+  require("dap-go").setup {
+    dap_configurations = {
+      {
+        type = "go",
+        name = "Attach remote",
+        mode = "remote",
+        request = "attach",
+      }
+    }
+  }
+end
+
 local setup_dap_adapters = function(dap)
   setup_dap_adapters_c_cpp_rust(dap)
   setup_dap_adapters_dotnet(dap)
   setup_dap_adapters_javascript(dap)
+  setup_dap_adapters_go()
 end
 
 local setup_dap_keymaps = function()
@@ -154,6 +168,7 @@ local M = {
     "nvim-neotest/nvim-nio",
     "theHamsta/nvim-dap-virtual-text",
     "williamboman/mason.nvim",
+    "leoluz/nvim-dap-go",
   },
   config = function()
     local dapui = require("dapui")
@@ -165,7 +180,7 @@ local M = {
     setup_dap_adapters(dap)
     setup_dap_keymaps()
 
-    require('nvim-dap-virtual-text').setup()
+    require('nvim-dap-virtual-text').setup({})
   end
 }
 
