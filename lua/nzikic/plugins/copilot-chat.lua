@@ -1,5 +1,6 @@
 local M = {
   'CopilotC-Nvim/CopilotChat.nvim',
+  enabled = false,
   opts = function ()
     return {
       model = 'claude-sonnet-4.6',
