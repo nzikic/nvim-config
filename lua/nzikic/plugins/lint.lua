@@ -1,7 +1,7 @@
 local M = {
   'mfussenegger/nvim-lint',
   opts = {
-    events = { 'BufWritePost', 'BufReadPost', 'InsertLeave' },
+    events = { 'BufWritePost', 'BufReadPost' },
     linters_by_ft = {
       bash = { 'shellcheck' },
       c = { 'clangtidy' },
